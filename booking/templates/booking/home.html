@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>See someone at the clinic</h1>
+  <p class="lead">Book a doctor, a nurse or support at home, up to three weeks ahead. We're open Monday, Wednesday and Saturday, 3 pm to 8 pm.</p>
+  {% if next_day %}<p class="next">Next free appointment <strong>{{ next_day|date:"l j F" }}, {{ next_time|date:"H:i" }}</strong></p><br>{% endif %}
+  <a class="button" href="{% url 'book' %}">Book an appointment</a>
+</div>
+{% endblock %}

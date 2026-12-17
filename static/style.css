@@ -1,0 +1,51 @@
+:root {--ink: #17313B; --soft: #55707A; --line: #CFDDDC; --paper: #F3F8F7; --teal: #0E6B68; --pale: #D9ECE9; --sun: #F6C453; --bad: #A3302B}
+* {box-sizing: border-box}
+body {margin: 0; font: 1.05rem/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--paper)}
+a {color: var(--teal)}
+header {background: #fff; border-bottom: 1px solid var(--line)}
+nav {max-width: 1000px; margin: auto; padding: .9rem 1.25rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: center}
+nav .brand {font-size: 1.25rem; font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto}
+nav form {margin: 0}
+main {max-width: 1000px; margin: auto; padding: 2rem 1.25rem 4rem}
+h1 {font-size: 2rem; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -.015em}
+h2 {font-size: 1.2rem; margin: 2rem 0 .7rem}
+.lead {font-size: 1.2rem; color: var(--soft); max-width: 46ch}
+.hero {padding: 3rem 0 1rem}
+.hero h1 {font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: 14ch}
+.next {display: inline-block; margin: 1.6rem 0; padding: 1rem 1.3rem; background: var(--pale); border-left: 6px solid var(--teal)}
+.next strong {display: block; font-size: 1.4rem}
+.button, button {display: inline-block; font: inherit; font-weight: 600; padding: .65rem 1.25rem; border: 0; border-radius: 6px;
+  background: var(--teal); color: #fff; text-decoration: none; cursor: pointer}
+.button:hover, button:hover {background: #0A5452}
+button.plain {background: none; color: var(--teal); padding: 0; font-weight: 400; text-decoration: underline}
+button.danger {background: none; color: var(--bad); padding: .3rem 0; text-decoration: underline; font-weight: 400}
+:focus-visible {outline: 3px solid var(--sun); outline-offset: 2px}
+.message {padding: .8rem 1rem; margin-bottom: 1.2rem; background: var(--pale); border-radius: 6px}
+.message.error, .errorlist {color: var(--bad)}
+.message.error {background: #FBE6E4}
+.errorlist {padding: 0; margin: .3rem 0; list-style: none}
+.visit {display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: .7rem}
+.visit > div {margin-right: auto}
+.visit strong {display: block; font-size: 1.1rem}
+.visit form {margin: 0}
+fieldset {border: 0; padding: 0; margin: 0 0 1.8rem}
+legend {font-weight: 600; font-size: 1.15rem; padding: 0; margin-bottom: .6rem}
+.day {display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 1rem; padding: .8rem 0; border-top: 1px solid var(--line)}
+.chips {display: flex; flex-wrap: wrap; gap: .5rem}
+.chip input {position: absolute; opacity: 0}
+.chip span {display: block; padding: .4rem .9rem; background: #fff; border: 1px solid #9DB8B5; border-radius: 6px; cursor: pointer; font-variant-numeric: tabular-nums}
+.chip span:hover {border-color: var(--teal); background: var(--pale)}
+.chip input:checked + span {background: var(--teal); border-color: var(--teal); color: #fff}
+.chip input:focus-visible + span {outline: 3px solid var(--sun); outline-offset: 2px}
+form.account {max-width: 420px}
+form.account p {margin: 0 0 1rem}
+form.account label {display: block; font-weight: 600}
+input[type=text], input[type=email], input[type=password], input[type=search], select {width: 100%; font: inherit; padding: .55rem .7rem; border: 1px solid #9DB8B5; border-radius: 6px; background: #fff; color: inherit}
+.helptext, .helptext ul {color: var(--soft); font-size: .9rem}
+.filter {display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.2rem}
+.filter > * {width: auto !important}
+.table {overflow-x: auto}
+table {border-collapse: collapse; width: 100%; background: #fff}
+th, td {text-align: left; padding: .6rem .9rem; border-bottom: 1px solid var(--line); white-space: nowrap}
+footer {max-width: 1000px; margin: auto; padding: 1.2rem 1.25rem; color: var(--soft); font-size: .9rem; border-top: 1px solid var(--line)}
+@media (max-width: 600px) {.day {grid-template-columns: 1fr}}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Schedule{% endblock %}
+{% block content %}
+<h1>Schedule, next three weeks</h1>
+<form class="filter">
+  <input type="search" name="q" value="{{ query }}" placeholder="Patient name" aria-label="Patient name">
+  <select name="service" aria-label="Service"><option value="">All services</option>
+    {% for value, label in services %}<option value="{{ value }}"{% if value == service %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button>Filter</button>
+</form>
+{% if items %}<div class="table"><table>
+  <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Patient</th><th scope="col">Service</th></tr></thead>
+  <tbody>{% for a in items %}<tr><td>{{ a.day|date:"D j M" }}</td><td>{{ a.time|date:"H:i" }}</td><td>{{ a.patient.get_full_name|default:a.patient.username }}</td><td>{{ a.get_service_display }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}<p>No appointments match.</p>{% endif %}
+{% endblock %}

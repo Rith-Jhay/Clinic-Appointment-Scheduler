@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My appointments{% endblock %}
+{% block content %}
+<h1>My appointments</h1>
+{% for a in upcoming %}
+<div class="visit">
+  <div><strong>{{ a.day|date:"l j F" }}, {{ a.time|date:"H:i" }}</strong>{{ a.get_service_display }}</div>
+  {% if a.can_change %}
+  <a href="{% url 'change' a.pk %}">Change</a>
+  <form method="post" action="{% url 'cancel' a.pk %}" onsubmit="return confirm('Cancel this appointment?')">{% csrf_token %}<button class="danger">Cancel</button></form>
+  {% else %}<span>Call us to change this</span>{% endif %}
+</div>
+{% empty %}<p>You have no upcoming appointments.</p>{% endfor %}
+<p><a class="button" href="{% url 'book' %}">Book an appointment</a></p>
+{% if past %}<h2>Past appointments</h2>
+{% for a in past %}<p>{{ a.day|date:"j F Y" }}, {{ a.time|date:"H:i" }}, {{ a.get_service_display }}</p>{% endfor %}{% endif %}
+{% endblock %}

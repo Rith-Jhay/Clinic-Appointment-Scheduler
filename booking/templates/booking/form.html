@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% if moving %}Change your appointment{% else %}Book an appointment{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if moving %}Change your appointment{% else %}Book an appointment{% endif %}</h1>
+{% if form.days %}
+<form method="post">{% csrf_token %}
+  <fieldset><legend>What do you need?</legend>{{ form.service.errors }}
+    <div class="chips">{% for option in form.service %}<label class="chip">{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% endfor %}</div>
+  </fieldset>
+  <fieldset><legend>When?</legend>{{ form.slot.errors }}
+    {% for day, times in form.days.items %}
+    <div class="day"><div>{{ day|date:"l j F" }}</div><div class="chips">
+      {% for t in times %}{% with value=day|date:"Y-m-d"|add:"T"|add:t.isoformat|slice:":16" %}
+      <label class="chip"><input type="radio" name="slot" value="{{ value }}" required{% if form.slot.value == value %} checked{% endif %}><span>{{ t|date:"H:i" }}</span></label>
+      {% endwith %}{% endfor %}
+    </div></div>
+    {% endfor %}
+  </fieldset>
+  <button>{% if moving %}Change appointment{% else %}Book appointment{% endif %}</button>
+</form>
+{% else %}<p>Every appointment in the next three weeks is taken. Please check again tomorrow.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Book an appointment{% endblock %} | Riverbank Clinic</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header><nav aria-label="Main">
+  <a class="brand" href="{% url 'home' %}">Riverbank Clinic</a>
+  {% if user.is_authenticated %}
+    {% if user.is_staff %}<a href="{% url 'schedule' %}">Schedule</a>{% endif %}
+    <a href="{% url 'my_appointments' %}">My appointments</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Sign out</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Sign in</a>
+    <a href="{% url 'register' %}">Create account</a>
+  {% endif %}
+</nav></header>
+<main>
+  {% for message in messages %}<p class="message {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Riverbank Clinic is a made up namee</footer>
+</body>
+</html>
