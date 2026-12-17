@@ -41,4 +41,4 @@ Run the tests with `python manage.py test`.
 
 A `Dockerfile` is included. Set `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, serve it over HTTPS, and keep `/data` on a persistent volume.
 
-This is a portfolio project. It has not been assessed for handling real patient data.
+This is a Academic project. It has not been assessed for handling real patient data.
